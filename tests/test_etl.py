@@ -1,12 +1,12 @@
 import numpy as np
 import pandas as pd
 import pytest
-from synthetic import make_raw
 
 from olist_bi.data.filters import apply_filters
 from olist_bi.data.repository import load_star
 from olist_bi.etl import run
 from olist_bi.etl.transform import haversine, zip5
+from synthetic import make_raw
 
 
 def test_zip5_restores_leading_zeros():

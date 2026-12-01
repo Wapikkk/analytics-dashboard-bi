@@ -114,9 +114,9 @@ def prepare_orders(orders: pd.DataFrame) -> pd.DataFrame:
     deliv = o.is_delivered == 1
     o["lead_time_days"] = np.where(
         deliv, (o.order_delivered_customer_date - o.order_purchase_timestamp).dt.total_seconds() / 86400, np.nan)
-    o["delay_days"] = np.where(
-        deliv, (o.order_delivered_customer_date.dt.normalize() - o.order_estimated_delivery_date.dt.normalize()).dt.days,
-        np.nan)
+    delivered_day = o.order_delivered_customer_date.dt.normalize()
+    estimated_day = o.order_estimated_delivery_date.dt.normalize()
+    o["delay_days"] = np.where(deliv, (delivered_day - estimated_day).dt.days, np.nan)
     o["is_late"] = np.where(deliv, (o.delay_days > 0).astype(float), np.nan)
     o["delay_band"] = pd.cut(o.delay_days, [-999, 0, 3, 7, 14, 999],
                              labels=["Tepat waktu", "Telat 1-3 hari", "Telat 4-7 hari",
