@@ -7,26 +7,26 @@ Tugas Akhir Business Intelligence: Analisis Kinerja Bisnis & Operasional E-Comme
 
 ```
 .
-├── app.py                      # entry point: streamlit run app.py
-├── pyproject.toml              # dependensi, konfigurasi pytest & ruff
-├── requirements.txt            # dependensi runtime (untuk deploy)
+├── app.py                      # streamlit run app.py
+├── pyproject.toml              # dependency, configuration pytest & ruff
+├── requirements.txt            # runtime dependecy
 ├── docs/
-│   ├── etl_decisions.md        # keputusan ETL (bahan Bab 3)
-│   └── kpi_definition.md       # KPI Definition Sheet & fitur vs panduan
+│   ├── etl_decisions.md        # ETL decision
+│   └── kpi_definition.md       # KPI Definition Sheet & feature
 ├── data/
-│   ├── raw/                    # taruh 9 CSV Olist di sini
-│   └── star/                   # hasil ETL (fact_* dan dim_*)
+│   ├── raw/                    # Dataset folder
+│   └── star/                   # ETL result
 ├── src/olist_bi/
-│   ├── config.py               # path, periode analisis, konstanta referensi
+│   ├── config.py               # path, analytics period, reference
 │   ├── etl/                    # extract -> transform -> load -> pipeline
-│   ├── kpi/                    # definitions (target & RAG), rag, metrics (formula KPI)
-│   ├── analytics/              # tabel untuk visual: sales, logistics, customer
-│   ├── data/                   # repository (load star schema), filters (slicer global)
-│   └── dashboard/              # lapisan Streamlit
-│       ├── main.py             # routing halaman + header
+│   ├── kpi/                    # definitions (target & RAG), rag, metrics
+│   ├── analytics/              # visual table: sales, logistics, customer
+│   ├── data/                   # repository (load star schema), filters
+│   └── dashboard/              # Streamlit Dashboard
+│       ├── main.py             # routing page + header
 │       ├── pages/              # executive, logistics, customer, drill_through
 │       └── theme / components / state / sidebar / formatters / resources
-└── tests/                      # pytest: KPI, RAG, ETL (data sintetis)
+└── tests/                      # pytest: KPI, RAG, ETL (data)
 ```
 
 Arah dependensi satu arah: `dashboard → analytics → kpi / data → config`. Hanya paket
@@ -35,10 +35,10 @@ Arah dependensi satu arah: `dashboard → analytics → kpi / data → config`. 
 ## Cara menjalankan
 
 ```bash
-pip install -e ".[dev]"          # atau: pip install -r requirements.txt
-python -m olist_bi.etl           # (opsional) bangun ulang star schema dari data/raw
+pip install -e ".[dev]"          # pip install -r requirements.txt
+python -m olist_bi.etl           # build star schema from data/raw
 streamlit run app.py
-pytest                           # jalankan tes
+pytest                           # running test
 ```
 
 `python -m olist_bi.etl` menerima `--raw` dan `--out` untuk folder lain.

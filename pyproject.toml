@@ -26,6 +26,8 @@ olist_bi = ["dashboard/assets/*.geojson"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
+addopts = "-m 'not integration'"
+markers = ["integration: lambat, memakai data Olist asli (jalankan dengan -m integration)"]
 
 [tool.ruff]
 line-length = 120
