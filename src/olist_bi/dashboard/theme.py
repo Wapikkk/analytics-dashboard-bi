@@ -11,7 +11,7 @@ PLOT_CFG = {"displayModeBar": False}
 
 _CSS = """
 <style>
-.block-container {padding-top: 1.2rem;}
+.block-container {padding-top: 4rem;}  /* bilah atas Streamlit setinggi ±3,75rem; jangan lebih kecil */
 .kpi-card {background:#fff;border:1px solid #e7e7e7;border-radius:10px;padding:14px 16px;height:100%;}
 .kpi-title {font-size:.82rem;color:#666;margin-bottom:4px;}
 .kpi-value {font-size:1.7rem;font-weight:600;color:#191919;line-height:1.2;}
