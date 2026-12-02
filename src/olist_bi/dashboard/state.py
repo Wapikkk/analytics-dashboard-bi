@@ -1,10 +1,8 @@
 import streamlit as st
 
-from olist_bi.config import PERIOD_DEFAULT
-
 PAGES = ["1 · Executive & Sales", "2 · Logistics & Delivery", "3 · Customer Experience", "4 · Drill-Through Profil"]
 
-DEFAULTS = {"f_ym": PERIOD_DEFAULT, "f_state": [], "f_cat": [], "f_status": [], "page": PAGES[0],
+DEFAULTS = {"f_state": [], "f_cat": [], "f_status": [], "page": PAGES[0],
             "drill_type": "Negara bagian", "drill_value": None}
 
 
@@ -14,7 +12,8 @@ def init_state() -> None:
 
 
 def reset_filters() -> None:
-    for k in ["f_ym", "f_state", "f_cat", "f_status"]:
+    st.session_state.pop("f_ym", None)  # slider kembali ke `value=` awalnya
+    for k in ["f_state", "f_cat", "f_status"]:
         st.session_state[k] = DEFAULTS[k]
 
 

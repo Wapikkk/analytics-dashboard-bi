@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from olist_bi.config import PERIOD_DEFAULT
+
 
 @dataclass(frozen=True)
 class Options:
@@ -9,6 +11,13 @@ class Options:
     states: list[str]
     categories: list[str]
     statuses: list[str]
+
+    @property
+    def default_range(self) -> tuple[str, str]:
+        lo, hi = PERIOD_DEFAULT
+        if lo in self.year_months and hi in self.year_months:
+            return lo, hi
+        return self.year_months[0], self.year_months[-1]
 
     @classmethod
     def from_model(cls, model: dict[str, pd.DataFrame]) -> "Options":
