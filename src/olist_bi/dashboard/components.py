@@ -12,7 +12,8 @@ def kpi_card(col, title: str, value_str: str, code: str, value, sub: str = "") -
       <div class="kpi-title">{title}</div>
       <div class="kpi-value">{value_str}</div>
       <div class="kpi-sub">{target_text(code)}{' · ' + sub if sub else ''}</div>
-      <span class="kpi-pill" style="color:{color};border-color:{color};">{icon} {label}</span>
+      <span class="kpi-pill" style="border-color:{color};background:{color}26;">
+        <span style="color:{color}">{icon}</span> {label}</span>
     </div>""", unsafe_allow_html=True)
 
 

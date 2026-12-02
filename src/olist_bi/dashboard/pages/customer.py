@@ -8,7 +8,7 @@ from ..components import action_title, kpi_card
 from ..context import PageContext
 from ..formatters import fmt_num
 from ..state import on_select_category
-from ..theme import ACCENT, CONTRAST, INK2, MUTED, PLOT_CFG, style
+from ..theme import ACCENT, CONTRAST, GUIDE, MUTED, PLOT_CFG, style
 
 
 def render(ctx: PageContext) -> None:
@@ -34,7 +34,7 @@ def render(ctx: PageContext) -> None:
         fig = go.Figure(go.Bar(x=rd.delay_band, y=rd.csat, marker_color=colors, customdata=rd[["orders"]],
                                text=[fmt_num(v, 2) for v in rd.csat], textposition="outside", cliponaxis=False,
                                hovertemplate="%{x}<br>CSAT: %{y:.2f}<br>Pesanan: %{customdata[0]:,}<extra></extra>"))
-        fig.add_hline(y=CSAT_TARGET, line_dash="dot", line_color=INK2,
+        fig.add_hline(y=CSAT_TARGET, line_dash="dot", line_color=GUIDE,
                       annotation_text=f"Target {fmt_num(CSAT_TARGET, 1)}", annotation_position="top right")
         fig.update_yaxes(title="Rata-rata skor ulasan", range=[0, 5])
         st.plotly_chart(style(fig, 330), use_container_width=True, config=PLOT_CFG)

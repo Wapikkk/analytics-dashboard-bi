@@ -9,7 +9,7 @@ from ..components import action_title, kpi_card
 from ..context import PageContext
 from ..formatters import fmt_brl, fmt_num
 from ..state import go_drill, on_select_category
-from ..theme import ACCENT, CONTRAST, INK, MUTED, PLOT_CFG, RAG, style
+from ..theme import ACCENT, CONTRAST, MUTED, PLOT_CFG, RAG, style
 
 
 def render(ctx: PageContext) -> None:
@@ -71,7 +71,7 @@ def _trend_section(fo: pd.DataFrame, fi: pd.DataFrame) -> None:
         if level == "Bulan" and "2017-11" in set(t.period):
             yv = t.loc[t.period == "2017-11", ycol].iloc[0]
             fig.add_annotation(x="2017-11", y=yv, text="Black Friday<br>24 Nov 2017", showarrow=True,
-                               arrowhead=0, ax=-50, ay=-35, font=dict(size=11, color=INK))
+                               arrowhead=0, ax=-50, ay=-35, font=dict(size=11))
         fig.update_layout(hovermode="x unified")
         fig.update_yaxes(title=lab, rangemode="tozero")
         col.plotly_chart(style(fig, 300), use_container_width=True, config=PLOT_CFG)

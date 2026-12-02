@@ -10,7 +10,7 @@ from ..context import PageContext
 from ..formatters import fmt_num
 from ..resources import get_geojson
 from ..state import go_drill, on_select_seller, on_select_state
-from ..theme import ACCENT, CONTRAST, GRID, INK2, PLOT_CFG, style
+from ..theme import ACCENT, CONTRAST, GUIDE, GUIDE_SOFT, PLOT_CFG, style
 
 
 def render(ctx: PageContext) -> None:
@@ -70,8 +70,8 @@ def _state_map(ctx: PageContext) -> None:
             mode="markers+text", textposition="top center", hovertemplate=hover,
             marker=dict(size=(s2.orders / s2.orders.max()) ** .5 * 45 + 6, color=s2[mcol], colorscale=scale,
                         line=dict(color="white", width=1), colorbar=dict(title=metric, thickness=10))))
-        fig.update_geos(fitbounds="locations", showcountries=True, countrycolor=GRID, showland=True,
-                        landcolor="#f9f9f9")
+        fig.update_geos(fitbounds="locations", showcountries=True, countrycolor=GUIDE_SOFT, showland=True,
+                        landcolor="rgba(128,128,128,0.18)")
         st.caption("GeoJSON Brasil tidak dapat diunduh — menampilkan peta gelembung sebagai pengganti.")
     st.plotly_chart(style(fig, 420), use_container_width=True, config=PLOT_CFG, key="map_sel",
                     on_select=on_select_state, selection_mode="points")
@@ -112,7 +112,7 @@ def _otd_trend(fo: pd.DataFrame) -> None:
                  f"Garis putus-putus = target {OTD_TARGET:g}% (KPI-INT-01)")
     fig = go.Figure(go.Scatter(x=d.YearMonth, y=d.otd, mode="lines+markers", line=dict(color=ACCENT, width=2),
                                marker=dict(size=8), hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
-    fig.add_hline(y=OTD_TARGET, line_dash="dot", line_color=INK2)
+    fig.add_hline(y=OTD_TARGET, line_dash="dot", line_color=GUIDE)
     fig.add_annotation(x=low.YearMonth, y=low.otd, text=f"{fmt_num(low.otd, 1)}%", showarrow=True,
                        arrowhead=0, ay=30, font=dict(size=11))
     fig.update_yaxes(title="OTD (%)")

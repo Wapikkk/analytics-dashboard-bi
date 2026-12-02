@@ -8,7 +8,7 @@ from .pages import customer, drill_through, executive, logistics
 from .resources import get_model
 from .sidebar import render_sidebar
 from .state import PAGES, init_state
-from .theme import INK2, inject_css
+from .theme import inject_css
 
 ROUTES = {PAGES[0]: executive.render, PAGES[1]: logistics.render, PAGES[2]: customer.render,
           PAGES[3]: drill_through.render}
@@ -42,7 +42,7 @@ def _render_header(fo) -> None:
     active = [f"{len(v)} {n}" for n, v in [("negara bagian", s.f_state), ("kategori", s.f_cat),
                                            ("status", s.f_status)] if v]
     h2.markdown(
-        f"<div style='text-align:right;color:{INK2};font-size:.82rem;padding-top:14px'>"
+        f"<div style='text-align:right;opacity:.75;font-size:.82rem;padding-top:14px'>"
         f"Dataset: Sep 2016 – Okt 2018 · Periode aktif: <b>{s.f_ym[0]} s.d. {s.f_ym[1]}</b><br>"
         f"Filter: {', '.join(active) if active else 'tidak ada'} · "
         f"{fmt_num(fo.order_id.nunique())} pesanan (semua status)</div>", unsafe_allow_html=True)
