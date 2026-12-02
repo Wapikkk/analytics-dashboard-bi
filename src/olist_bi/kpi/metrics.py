@@ -56,7 +56,7 @@ def logistics_kpis(fo: pd.DataFrame, fi: pd.DataFrame) -> dict:
 
 
 def cx_kpis(fo: pd.DataFrame) -> dict:
-    r = fo.dropna(subset=["review_score"])
+    r = fo[fo.is_delivered == 1].dropna(subset=["review_score"])
     return dict(
         csat=r.review_score.mean(),
         five=(r.review_score == 5).mean() * 100 if len(r) else np.nan,

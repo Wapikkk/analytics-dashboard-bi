@@ -15,6 +15,7 @@ Jelaskan alasannya di laporan.
 | GMV | Σ (`price` + `freight_value`) item dari pesanan delivered |
 | AOV | Σ `payment_value` pesanan delivered / jumlah pesanan delivered (nilai yang benar-benar dibayar pelanggan) |
 | Seller aktif | Seller unik yang punya item pada pesanan delivered di bulan tsb |
+| CSAT & KPI ulasan | Rata-rata skor, % bintang 5, % detractors, dan response rate dari ulasan pesanan delivered |
 | Repeat Order Rate | % `customer_unique_id` dengan > 1 pesanan delivered pada periode terfilter |
 | MoM | Perubahan bulan terakhir pada periode terfilter terhadap bulan sebelumnya |
 
@@ -23,14 +24,18 @@ Memfilter status ke selain `delivered` otomatis menghasilkan GMV/pesanan nol.
 
 Perubahan dari definisi awal (periode Jan 2017 – Agu 2018):
 
-| KPI | Sebelum (semua status untuk pesanan/seller/repeat) | Sesudah (delivered) |
+| KPI | Sebelum (semua status pesanan) | Sesudah (hanya delivered) |
 |---|---|---|
 | Total pesanan | 99.092 | 96.203 |
 | Pertumbuhan pesanan MoM (Agu 2018) | +3,50% | +3,17% |
 | Active Seller Growth MoM | +1,35% | +1,86% |
 | Repeat Order Rate | 3,11% (kuning) | 3,00% (**merah**, batas kuning ≥ 3) |
+| CSAT | 4,09 | 4,16 (tetap kuning) |
+| % ulasan bintang 5 | 57,8% | 59,2% (tetap kuning) |
+| % detractors | 14,6% | 12,8% (tetap kuning) |
+| Review response rate | 41,2% | 40,5% (tetap kuning) |
 
-GMV, AOV, CSAT, OTD, dan lead time tidak berubah.
+GMV, AOV, OTD, dan lead time tidak berubah.
 
 ## Fitur dashboard vs panduan
 

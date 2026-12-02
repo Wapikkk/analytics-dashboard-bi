@@ -56,9 +56,11 @@ def test_logistics_and_cx_kpis():
     assert lg["lead"] == pytest.approx(14)
     assert lg["freight_ratio"] == pytest.approx(15)
     cx = cx_kpis(fo)
-    assert cx["csat"] == pytest.approx(3.6)
-    assert cx["five"] == pytest.approx(40)
-    assert cx["detractor"] == pytest.approx(20)
+    # hanya pesanan delivered (skor 5, 5, 4, 1); ulasan pesanan non-delivered (skor 3) diabaikan
+    assert cx["csat"] == pytest.approx(3.75)
+    assert cx["five"] == pytest.approx(50)
+    assert cx["detractor"] == pytest.approx(25)
+    assert cx["n_reviews"] == 4
 
 
 def _toy_model():
