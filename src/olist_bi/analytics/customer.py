@@ -20,7 +20,7 @@ def score_dist_ontime_late(fo: pd.DataFrame):
 
 
 def worst_categories(fo: pd.DataFrame, fi: pd.DataFrame, min_reviews: int = 100, n: int = 10) -> pd.DataFrame:
-    d = fi.drop_duplicates(["order_id", "category"]).dropna(subset=["review_score"])
+    d = fi[fi.is_delivered == 1].drop_duplicates(["order_id", "category"]).dropna(subset=["review_score"])
     g = d.groupby("category").agg(reviews=("order_id", "size"), csat=("review_score", "mean"),
                                   detractor=("review_score", lambda s: (s <= 2).mean() * 100))
     return g[g.reviews >= min_reviews].sort_values("csat").head(n).reset_index()
