@@ -2,6 +2,7 @@ import streamlit as st
 
 from olist_bi.kpi import CSAT_TARGET, OTD_TARGET, cx_kpis, logistics_kpis
 
+from ..components import warn_if_small_sample
 from ..context import PageContext
 from ..formatters import fmt_brl, fmt_num
 
@@ -25,6 +26,7 @@ def render(ctx: PageContext) -> None:
     if efo.empty:
         st.info("Tidak ada pesanan untuk entitas ini pada filter aktif.")
         return
+    warn_if_small_sample(efo[efo.is_delivered == 1].order_id.nunique(), "entitas ini")
     if dtype == "Seller":
         s = ctx.model["ds"].set_index("seller_id").loc[val]
         st.markdown(f"**Seller** `{val}` · {s.seller_city}, {s.seller_state}")
@@ -43,7 +45,7 @@ def render(ctx: PageContext) -> None:
         p = (efi[efi.is_delivered == 1].groupby(["product_id", "category"])
              .agg(terjual=("order_item_id", "size"), revenue=("price", "sum"), csat=("review_score", "mean"))
              .sort_values("revenue", ascending=False).head(20).reset_index())
-        st.dataframe(p, hide_index=True, use_container_width=True, column_config={
+        st.dataframe(p, hide_index=True, width="stretch", column_config={
             "revenue": st.column_config.NumberColumn("Revenue (BRL)", format="%.2f"),
             "csat": st.column_config.NumberColumn("CSAT", format="%.2f")})
     with t2:
@@ -52,7 +54,7 @@ def render(ctx: PageContext) -> None:
              .agg(pesanan=("order_id", "size"), late_rate=("is_late", "mean"), csat=("review_score", "mean"))
              .sort_values("pesanan", ascending=False).head(30).reset_index())
         s["late_rate"] *= 100
-        st.dataframe(s, hide_index=True, use_container_width=True, column_config={
+        st.dataframe(s, hide_index=True, width="stretch", column_config={
             "late_rate": st.column_config.NumberColumn("% Terlambat", format="%.1f%%"),
             "csat": st.column_config.NumberColumn("CSAT", format="%.2f")})
     with t3:
@@ -63,6 +65,6 @@ def render(ctx: PageContext) -> None:
         r = r.sort_values("review_creation_date", ascending=False)[
             ["review_creation_date", "review_score", "is_late", "review_comment_title", "review_comment_message"]]
         r["is_late"] = r.is_late.map({1: "Terlambat", 0: "Tepat waktu"})
-        st.dataframe(r.head(100), hide_index=True, use_container_width=True, column_config={
+        st.dataframe(r.head(100), hide_index=True, width="stretch", column_config={
             "review_creation_date": st.column_config.DateColumn("Tanggal"), "review_score": "Skor",
             "is_late": "Pengiriman", "review_comment_title": "Judul", "review_comment_message": "Komentar (PT-BR)"})

@@ -58,3 +58,8 @@ def test_slider_change_then_reset(app):
     next(b for b in app.button if "Reset" in b.label).click().run()
     _no_exception(app)
     assert tuple(app.select_slider[0].value) == initial
+
+
+def test_small_sample_warning_is_shown(app):
+    # data sintetis hanya berisi ±240 pesanan terkirim (< MIN_SAMPLE_ORDERS)
+    assert any("Sampel kecil" in w.value for w in app.warning)
