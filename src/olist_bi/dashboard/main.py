@@ -45,4 +45,4 @@ def _render_header(fo) -> None:
         f"<div style='text-align:right;color:{INK2};font-size:.82rem;padding-top:14px'>"
         f"Dataset: Sep 2016 – Okt 2018 · Periode aktif: <b>{s.f_ym[0]} s.d. {s.f_ym[1]}</b><br>"
         f"Filter: {', '.join(active) if active else 'tidak ada'} · "
-        f"{fmt_num(fo.order_id.nunique())} pesanan</div>", unsafe_allow_html=True)
+        f"{fmt_num(fo.order_id.nunique())} pesanan (semua status)</div>", unsafe_allow_html=True)
