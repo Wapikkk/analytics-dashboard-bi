@@ -8,6 +8,9 @@ STAR_DIR = ROOT / "data" / "star"
 PERIOD_START, PERIOD_END = "2017-01-01", "2018-08-31"
 PERIOD_DEFAULT = ("2017-01", "2018-08")
 
+# Di bawah jumlah pesanan terkirim ini, persentase dan judul otomatis dianggap kurang andal
+MIN_SAMPLE_ORDERS = 300
+
 REGION = {
     "Norte": "AC AP AM PA RO RR TO",
     "Nordeste": "AL BA CE MA PB PE PI RN SE",

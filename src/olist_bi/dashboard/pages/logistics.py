@@ -73,7 +73,7 @@ def _state_map(ctx: PageContext) -> None:
         fig.update_geos(fitbounds="locations", showcountries=True, countrycolor=GUIDE_SOFT, showland=True,
                         landcolor="rgba(128,128,128,0.18)")
         st.caption("GeoJSON Brasil tidak dapat diunduh — menampilkan peta gelembung sebagai pengganti.")
-    st.plotly_chart(style(fig, 420), use_container_width=True, config=PLOT_CFG, key="map_sel",
+    st.plotly_chart(style(fig, 420), width="stretch", config=PLOT_CFG, key="map_sel",
                     on_select=on_select_state, selection_mode="points")
     if st.session_state.f_state and len(st.session_state.f_state) == 1:
         st.button(f"Lihat profil negara bagian **{st.session_state.f_state[0]}** →", on_click=go_drill,
@@ -93,13 +93,13 @@ def _distance_charts(fi: pd.DataFrame) -> None:
                            hovertemplate="%{x}<br>Lead time: %{y:.1f} hari<br>Pesanan: %{customdata[0]:,}"
                                          "<br>Terlambat: %{customdata[1]:.1f}%<extra></extra>"))
     fig.update_yaxes(title="Rata-rata lead time (hari)", rangemode="tozero")
-    st.plotly_chart(style(fig, 230), use_container_width=True, config=PLOT_CFG)
+    st.plotly_chart(style(fig, 230), width="stretch", config=PLOT_CFG)
     fig = go.Figure(go.Scatter(x=bands.band.astype(str), y=bands.late_rate, mode="lines+markers+text",
                                line=dict(color=CONTRAST, width=2), marker=dict(size=8),
                                text=[f"{fmt_num(v, 1)}%" for v in bands.late_rate], textposition="top center",
                                hovertemplate="%{x}<br>Terlambat: %{y:.1f}%<extra></extra>"))
     fig.update_yaxes(title="% terlambat", rangemode="tozero")
-    st.plotly_chart(style(fig, 200), use_container_width=True, config=PLOT_CFG)
+    st.plotly_chart(style(fig, 200), width="stretch", config=PLOT_CFG)
 
 
 def _otd_trend(fo: pd.DataFrame) -> None:
@@ -116,7 +116,7 @@ def _otd_trend(fo: pd.DataFrame) -> None:
     fig.add_annotation(x=low.YearMonth, y=low.otd, text=f"{fmt_num(low.otd, 1)}%", showarrow=True,
                        arrowhead=0, ay=30, font=dict(size=11))
     fig.update_yaxes(title="OTD (%)")
-    st.plotly_chart(style(fig, 230), use_container_width=True, config=PLOT_CFG)
+    st.plotly_chart(style(fig, 230), width="stretch", config=PLOT_CFG)
 
 
 def _detail_tables(fi: pd.DataFrame) -> None:
@@ -129,7 +129,7 @@ def _detail_tables(fi: pd.DataFrame) -> None:
         st.dataframe(
             ws.assign(seller=ws.seller_id.str[:10] + "…").drop(columns="seller_id")[
                 ["seller", "seller_city", "seller_state", "orders", "late_rate", "lead", "csat"]],
-            hide_index=True, use_container_width=True, key="seller_tbl", on_select=on_select_seller,
+            hide_index=True, width="stretch", key="seller_tbl", on_select=on_select_seller,
             selection_mode="single-row",
             column_config={
                 "seller": "Seller ID", "seller_city": "Kota", "seller_state": "UF", "orders": "Pesanan",
@@ -139,7 +139,7 @@ def _detail_tables(fi: pd.DataFrame) -> None:
                 "csat": st.column_config.NumberColumn("CSAT", format="%.2f")})
     with t2:
         wr = lg_an.worst_routes(fi, 200 if fi.order_id.nunique() > 20000 else 30)
-        st.dataframe(wr, hide_index=True, use_container_width=True, column_config={
+        st.dataframe(wr, hide_index=True, width="stretch", column_config={
             "route": "Rute (seller → pelanggan)", "orders": "Pesanan",
             "late_rate": st.column_config.ProgressColumn("% Terlambat", format="%.1f%%", min_value=0, max_value=40),
             "lead": st.column_config.NumberColumn("Lead time (hari)", format="%.1f"),

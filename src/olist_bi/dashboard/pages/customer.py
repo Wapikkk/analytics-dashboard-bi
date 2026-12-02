@@ -37,7 +37,7 @@ def render(ctx: PageContext) -> None:
         fig.add_hline(y=CSAT_TARGET, line_dash="dot", line_color=GUIDE,
                       annotation_text=f"Target {fmt_num(CSAT_TARGET, 1)}", annotation_position="top right")
         fig.update_yaxes(title="Rata-rata skor ulasan", range=[0, 5])
-        st.plotly_chart(style(fig, 330), use_container_width=True, config=PLOT_CFG)
+        st.plotly_chart(style(fig, 330), width="stretch", config=PLOT_CFG)
     with b:
         fig = go.Figure()
         for grp, colr in [("Tepat waktu", ACCENT), ("Terlambat", CONTRAST)]:
@@ -46,7 +46,7 @@ def render(ctx: PageContext) -> None:
                         hovertemplate=grp + " · %{x}: %{y:.1f}%<extra></extra>")
         fig.update_layout(barmode="group", bargap=.25, bargroupgap=.06)
         fig.update_yaxes(title="% ulasan dalam kelompok")
-        st.plotly_chart(style(fig, 330), use_container_width=True, config=PLOT_CFG)
+        st.plotly_chart(style(fig, 330), width="stretch", config=PLOT_CFG)
 
     mn = st.slider("Minimal ulasan per kategori", 30, 500, 100, 10)
     wc = cu.worst_categories(fo, fi, mn)
@@ -64,5 +64,5 @@ def render(ctx: PageContext) -> None:
             hovertemplate="<b>%{y}</b><br>CSAT: %{x:.2f}<br>Ulasan: %{customdata[1]:,}"
                           "<br>Detractors: %{customdata[2]:.1f}%<extra></extra>"))
         fig.update_xaxes(title="Rata-rata skor ulasan", range=[min(3, d.csat.min() - .2), 5])
-        st.plotly_chart(style(fig, 360), use_container_width=True, config=PLOT_CFG, key="worst_cat",
+        st.plotly_chart(style(fig, 360), width="stretch", config=PLOT_CFG, key="worst_cat",
                         on_select=lambda: on_select_category("worst_cat"), selection_mode="points")

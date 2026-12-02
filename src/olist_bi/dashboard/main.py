@@ -2,6 +2,7 @@ import streamlit as st
 
 from olist_bi.data.filters import apply_filters
 
+from .components import warn_if_small_sample
 from .context import Options, PageContext
 from .formatters import fmt_num
 from .pages import customer, drill_through, executive, logistics
@@ -29,6 +30,7 @@ def run() -> None:
     if fo.empty:
         st.warning("Tidak ada data untuk kombinasi filter ini. Klik **Reset filter**.")
         st.stop()
+    warn_if_small_sample(fo[fo.is_delivered == 1].order_id.nunique())
 
     ROUTES[s.page](PageContext(model=model, options=options, fo=fo, fi=fi, pay=pay))
     st.caption("Sumber: Brazilian E-Commerce Public Dataset by Olist (Kaggle). Ambang RAG bertanda 'asumsi' "

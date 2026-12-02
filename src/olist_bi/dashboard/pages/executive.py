@@ -36,7 +36,7 @@ def render(ctx: PageContext) -> None:
             rows.append({"Kode": f"KPI-{code}", "KPI": k.name, "Perspektif BSC": k.persp,
                          "Aktual": f"{fmt_num(v, 2)} {k.unit}", "Target": target_text(code),
                          "Status": f"{icon} {lab}"})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
     _trend_section(fo, fi)
     _category_and_payment_section(fi, pay)
@@ -74,7 +74,7 @@ def _trend_section(fo: pd.DataFrame, fi: pd.DataFrame) -> None:
                                arrowhead=0, ax=-50, ay=-35, font=dict(size=11))
         fig.update_layout(hovermode="x unified")
         fig.update_yaxes(title=lab, rangemode="tozero")
-        col.plotly_chart(style(fig, 300), use_container_width=True, config=PLOT_CFG)
+        col.plotly_chart(style(fig, 300), width="stretch", config=PLOT_CFG)
 
 
 def _category_and_payment_section(fi: pd.DataFrame, pay: pd.DataFrame) -> None:
@@ -92,7 +92,7 @@ def _category_and_payment_section(fi: pd.DataFrame, pay: pd.DataFrame) -> None:
                 text=[f"{fmt_num(s, 1)}%" for s in d.share], textposition="outside", cliponaxis=False,
                 hovertemplate="<b>%{y}</b><br>Revenue: R$ %{x:,.0f}<extra></extra>"))
             fig.update_xaxes(title="Revenue (BRL, price)")
-            st.plotly_chart(style(fig, 380), use_container_width=True, config=PLOT_CFG, key="cat_bar",
+            st.plotly_chart(style(fig, 380), width="stretch", config=PLOT_CFG, key="cat_bar",
                             on_select=lambda: on_select_category("cat_bar"), selection_mode="points")
             if st.session_state.f_cat:
                 st.button(f"Lihat profil kategori **{st.session_state.f_cat[0]}** →",
@@ -109,7 +109,7 @@ def _category_and_payment_section(fi: pd.DataFrame, pay: pd.DataFrame) -> None:
                                    textinfo="label+percent", textposition="outside",
                                    hovertemplate="%{label}: %{value:,} pesanan<extra></extra>"))
             fig.update_layout(showlegend=False)
-            st.plotly_chart(style(fig, 210), use_container_width=True, config=PLOT_CFG)
+            st.plotly_chart(style(fig, 210), width="stretch", config=PLOT_CFG)
             ip = sales.installment_profile(pay)
             inst = 100 - ip.loc[ip.installment_band == "1x (lunas)", "share"].sum()
             st.markdown(f'<p class="action-sub"><b>{fmt_num(inst, 1)}%</b> transaksi kartu kredit dicicil</p>',
@@ -118,4 +118,4 @@ def _category_and_payment_section(fi: pd.DataFrame, pay: pd.DataFrame) -> None:
                                    text=[f"{fmt_num(v, 1)}%" for v in ip.share], textposition="outside",
                                    cliponaxis=False, hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
             fig.update_yaxes(title="% transaksi kartu kredit", showticklabels=False)
-            st.plotly_chart(style(fig, 170), use_container_width=True, config=PLOT_CFG)
+            st.plotly_chart(style(fig, 170), width="stretch", config=PLOT_CFG)
