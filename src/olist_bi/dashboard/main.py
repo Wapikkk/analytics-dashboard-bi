@@ -7,6 +7,7 @@ from .context import Options, PageContext
 from .formatters import fmt_num
 from .pages import customer, drill_through, executive, logistics
 from .resources import get_model
+from .setup_screen import ensure_data
 from .sidebar import render_sidebar
 from .state import PAGES, init_state
 from .theme import inject_css
@@ -19,6 +20,7 @@ def run() -> None:
     st.set_page_config(page_title="Olist BI Dashboard", page_icon="📊", layout="wide")
     inject_css()
     init_state()
+    ensure_data()
 
     model = get_model()
     options = Options.from_model(model)

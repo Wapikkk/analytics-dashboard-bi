@@ -11,6 +11,16 @@ TS_COLS = ["order_purchase_timestamp", "order_approved_at", "order_delivered_car
            "order_delivered_customer_date", "order_estimated_delivery_date"]
 
 
+RAW_FILES = ("olist_customers_dataset", "olist_geolocation_dataset", "olist_order_items_dataset",
+             "olist_order_payments_dataset", "olist_order_reviews_dataset", "olist_orders_dataset",
+             "olist_products_dataset", "olist_sellers_dataset", "product_category_name_translation")
+
+
+def missing_raw_files(raw_dir: Path = RAW_DIR) -> list[str]:
+    """Nama berkas CSV mentah yang belum ada (kosong = siap menjalankan ETL)."""
+    return [f"{n}.csv" for n in RAW_FILES if not (raw_dir / f"{n}.csv").exists()]
+
+
 def _read(raw_dir: Path, name: str, **kw) -> pd.DataFrame:
     df = pd.read_csv(raw_dir / f"{name}.csv", **kw)
     log.info("extract %s: %s baris", name, f"{len(df):,}")
