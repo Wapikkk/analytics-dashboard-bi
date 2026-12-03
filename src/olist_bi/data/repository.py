@@ -2,10 +2,15 @@ from pathlib import Path
 
 import pandas as pd
 
-from olist_bi.config import STAR_DIR
+from olist_bi.config import STAR_DIR, STAR_TABLES
 
 TS_COLS = ["order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date",
            "order_delivered_customer_date", "order_estimated_delivery_date"]
+
+
+def missing_star_tables(star_dir: Path = STAR_DIR) -> list[str]:
+    """Nama tabel star schema yang belum ada di folder (kosong = siap dipakai)."""
+    return [t for t in STAR_TABLES if not (star_dir / f"{t}.csv").exists()]
 
 
 def load_star(star_dir: Path = STAR_DIR) -> dict[str, pd.DataFrame]:

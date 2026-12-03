@@ -4,6 +4,10 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 STAR_DIR = ROOT / "data" / "star"
 
+# Tabel hasil ETL yang dibutuhkan dashboard
+STAR_TABLES = ("fact_orders", "fact_order_items", "dim_customers", "dim_sellers", "dim_products",
+               "dim_payments", "dim_date")
+
 # Periode analisis valid
 PERIOD_START, PERIOD_END = "2017-01-01", "2018-08-31"
 PERIOD_DEFAULT = ("2017-01", "2018-08")

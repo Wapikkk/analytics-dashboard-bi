@@ -44,6 +44,15 @@ pytest                           # running test
 `python -m olist_bi.etl` menerima `--raw` dan `--out` untuk folder lain.
 Jika `data/star/` sudah terisi, `streamlit run app.py` bisa langsung dijalankan.
 
+### Pertama kali menjalankan (repo baru di-clone)
+
+`data/raw` dan `data/star` tidak ikut git karena ukurannya besar (±120 MB dan ±90 MB). Langkahnya:
+
+1. Unduh *Brazilian E-Commerce Public Dataset by Olist* (Kaggle), letakkan 9 berkas CSV di `data/raw/`
+   (daftar berkas ada di [data/raw/README.md](data/raw/README.md)).
+2. Jalankan `streamlit run app.py`. Jika layar **"Data belum siap"** muncul, klik **Bangun data sekarang**
+   (±1 menit, hanya sekali), atau jalankan `python -m olist_bi.etl` dari terminal.
+
 ## Star schema
 
 | Tabel | Grain | Isi utama |
